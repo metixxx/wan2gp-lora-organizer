@@ -1,3 +1,41 @@
+## What's New in This Fork
+
+This fork builds upon the original LoRA Organizer with enhanced Civitai integration and improved LoRA preview management.
+
+### Civitai Preview Downloader
+- Automatically download image and video previews from Civitai.
+- Support Civitai API key authentication.
+- Configure automatic downloads and choose whether to download images, videos, or both.
+- Download additional media from Civitai galleries with a configurable per-LoRA media limit.
+- Support paginated gallery requests.
+- Resolve Civitai models using LoRA metadata, local `.civitai.info` files, or SHA256 hash lookups.
+- Cache SHA256 hashes and model ID lookups to avoid repeated requests.
+- Cache unavailable preview results to reduce unnecessary API requests.
+- Support local `.preview.*` sidecar files and additional user-configured preview directories.
+- Scan all LoRAs in the active model directory when checking for or downloading missing previews.
+- Skip existing previews and download only missing media.
+
+### Enhanced Preview Navigation
+- Browse multiple image and video previews directly from LoRA thumbnails.
+- Navigate between preview media using thumbnail navigation arrows.
+- Display gallery position indicators.
+- Support wrap-around navigation between available previews.
+- Improve video thumbnail rendering and preview playback.
+- Play video previews on hover by default, with an option to enable autoplay for all thumbnails.
+
+### Configuration and Storage
+- Configure downloader preferences directly from the plugin interface.
+- Store Civitai API keys and downloader settings in the user's home directory, outside the plugin repository.
+- Use temporary-file handling and download size limits for safer media downloads.
+
+All additional features are integrated as optional extensions, while keeping the original `plugin.py` unchanged.
+
+**Original project:** [ppc2017/wan2gp-lora-organizer](https://github.com/ppc2017/wan2gp-lora-organizer)
+
+
+
+
+
 # LoRA Organizer
 
 LoRA Organizer is a plugin for [Wan2GP](https://github.com/deepbeepmeep/Wan2GP).
