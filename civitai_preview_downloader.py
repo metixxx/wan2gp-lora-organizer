@@ -1187,7 +1187,6 @@ def _add_thumb_arrows(module, html: str, lora_dir: str) -> str:
             continue
         parts[idx] = seg[:start] + opener + inner + controls + seg[end:]
         changed = True
-    _print_diag(lora_dir, diag)
     if not changed:
         return html
     result = "".join(parts)
