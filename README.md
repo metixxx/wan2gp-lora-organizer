@@ -1,34 +1,49 @@
 ## What's New in This Fork
 
-This fork builds upon the original LoRA Organizer with enhanced Civitai integration and improved LoRA preview management.
+Enhanced Civitai integration and LoRA preview management.
 
-### Civitai Preview Downloader
-- Automatically download image and video previews from Civitai.
-- Support Civitai API key authentication.
-- Configure automatic downloads and choose whether to download images, videos, or both.
-- Download additional media from Civitai galleries with a configurable per-LoRA media limit.
-- Support paginated gallery requests.
-- Resolve Civitai models using LoRA metadata, local `.civitai.info` files, or SHA256 hash lookups.
-- Cache SHA256 hashes and model ID lookups to avoid repeated requests.
-- Cache unavailable preview results to reduce unnecessary API requests.
-- Support local `.preview.*` sidecar files and additional user-configured preview directories.
-- Scan all LoRAs in the active model directory when checking for or downloading missing previews.
-- Skip existing previews and download only missing media.
+<table>
+  <tr>
+    <td valign="top" align="center">
+      <a href="docs/multi-select.png"><img src="docs/multi-select.png" width="300" alt="Ctrl+click multi-select"></a><br><sub>Multi-select</sub><br><br>
+      <a href="docs/status-box.png"><img src="docs/status-box.png" width="300" alt="Check Previews, Download Missing and status box"></a><br><sub>Status box</sub>
+    </td>
+    <td valign="top" align="center">
+      <a href="docs/info-panel.png"><img src="docs/info-panel.png" width="320" alt="Info panel with prompt and used resources"></a><br><sub>Info panel</sub>
+    </td>
+    <td valign="top" align="center">
+      <a href="docs/right-click-menu.png"><img src="docs/right-click-menu.png" width="200" alt="Right-click menu"></a><br><sub>Right-click menu</sub>
+    </td>
+  </tr>
+</table>
 
-### Enhanced Preview Navigation
-- Browse multiple image and video previews directly from LoRA thumbnails.
-- Navigate between preview media using thumbnail navigation arrows.
-- Display gallery position indicators.
-- Support wrap-around navigation between available previews.
-- Improve video thumbnail rendering and preview playback.
-- Play video previews on hover by default, with an option to enable autoplay for all thumbnails.
+*Click an image to see it full size.*
 
-### Configuration and Storage
-- Configure downloader preferences directly from the plugin interface.
-- Store Civitai API keys and downloader settings in the user's home directory, outside the plugin repository.
-- Use temporary-file handling and download size limits for safer media downloads.
+### Civitai Previews
+- Auto-download images, videos and galleries from Civitai.
+- Matches the exact LoRA version via metadata, `.civitai.info` or SHA256 hash.
+- **Check Previews** reports what is missing; **Download Missing** fills it for the whole folder.
+- Reads local `.preview.*` files and extra preview folders; caches hashes and lookups.
+- Collapsible status box with live progress.
+- Setup: open the Civitai settings in the plugin, paste your Civitai API key and click **Save API Key**.
 
-All additional features are integrated as optional extensions, while keeping the original `plugin.py` unchanged.
+### Preview Viewer
+- Browse images and videos from the thumbnail with arrows and a counter.
+- Enlarge (⤢ or double-click) with saved volume.
+- Info panel: prompt, negative prompt, steps, sampler, CFG, seed and model.
+- Used resources: checkpoint and LoRA links, shows which LoRAs you already have, and downloads the missing ones.
+
+### Right-Click Menu
+- Open on Civitai (exact version), Enlarge, Copy trigger words.
+- Open in new tab, Copy image / Copy video link, Open folder (local machine only).
+- Add preview, Set / Reset default preview.
+- Re-download previews, Set Civitai link, Remove wrong previews, Clear manual choice (replaced files go to `~/.wan2gp/preview_backups/`).
+
+### Multi-Select
+- Ctrl+click to select several LoRAs, then **Activate selected**.
+
+All features are optional extensions; the original `plugin.py` is unchanged.
+
 
 **Original project:** [ppc2017/wan2gp-lora-organizer](https://github.com/ppc2017/wan2gp-lora-organizer)
 
